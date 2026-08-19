@@ -1,5 +1,5 @@
-const SUPABASE_URL = 'https://YOUR-PROJECT-ID.supabase.co';
-const SUPABASE_KEY = 'YOUR-ANON-PUBLIC-KEY';
+const SUPABASE_URL = 'https://oiwpklneessnqblaajno.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9pd3BrbG5lZXNzbnFibGFham5vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcxNjY2MDUsImV4cCI6MjEwMjc0MjYwNX0.OTu0LGfxv82MrG2VmI27PyxkJjICuhRBWyY4EebUHio';
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const DB = {
