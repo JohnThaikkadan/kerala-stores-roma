@@ -7,6 +7,7 @@
    • Sessions expire after 8 hours
    • Loaded on admin pages: <script src="../js/auth.js"></script>
    ================================================================ */
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 const Auth = (() => {
   'use strict';
 
