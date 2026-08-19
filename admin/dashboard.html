@@ -398,7 +398,7 @@
 
   /* ── Stats ─────────────────────────────────── */
   async function refreshStats() {
-    const all    = await DB.products.all();
+    const all    = await DB.productss.all();
     const active = all.filter(p => p.active).length;
     document.getElementById('stTotal').textContent  = all.length;
     document.getElementById('stActive').textContent = active;
@@ -421,7 +421,7 @@
 
   function renderProductTable(filter) {
     const tbody = document.getElementById('prodTableBody');
-    let prods = DB.products.all();
+    let prods = DB.productss.all();
     if (filter) {
       const q = filter.toLowerCase();
       prods = prods.filter(p =>
@@ -457,7 +457,7 @@
     tbody.querySelectorAll('.btn-del-s').forEach(b =>
       b.addEventListener('click', () => {
         confirm('Delete product?', '"'+b.dataset.name+'" will be permanently removed.', () => {
-          DB.products.remove(b.dataset.id);
+          DB.productss.remove(b.dataset.id);
           renderProductTable(document.getElementById('tableSearch').value.trim());
           refreshStats();
           toast('Product deleted.');
@@ -474,7 +474,7 @@
     populateCatSelect();
     clearProdForm();
     if (id) {
-      const p = DB.products.get(id);
+      const p = DB.productss.get(id);
       if (!p) return;
       document.getElementById('productModalTitle').textContent = 'Edit Product';
       document.getElementById('pName').value  = p.name;
@@ -542,10 +542,10 @@
       image:       prodImgData
     };
     if (editProdId) {
-      DB.products.update(editProdId, data);
+      DB.productss.update(editProdId, data);
       toast('Product updated! ✓');
     } else {
-      DB.products.add(data);
+      DB.productss.add(data);
       toast('Product added! ✓');
     }
     closeProdModal();
@@ -581,7 +581,7 @@
     }));
     chips.querySelectorAll('.cc-del').forEach(b => b.addEventListener('click', () => {
       const cat = b.dataset.cat;
-      const count = DB.products.all().filter(p => p.category === cat).length;
+      const count = DB.productss.all().filter(p => p.category === cat).length;
       confirm(
         'Delete category?',
         '"'+cat+'" will be removed'+(count?' — '+count+' product(s) will keep this category label until re-assigned.':'.'),
