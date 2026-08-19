@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Browse Kerala Stores Roma's full product catalog — Kerala rice, spices, coconut products, snacks, beverages and more in Rome."/>
+  <title>Shop | Kerala Stores Roma</title>
+  <link rel="stylesheet" href="./style.css"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>"/>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="navbar" id="navbar">
+  <a class="nav-logo" href="./index.html">
+    <div class="nl-icon">🌿</div>
+    <div class="nl-text">Kerala Stores Roma<small>Piazza Vittorio · Rome</small></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="./index.html">Home</a></li>
+    <li><a href="./index.html#about">About</a></li>
+    <li><a href="./products.html" style="color:var(--glt);">Shop</a></li>
+    <li><a href="./index.html#contact" class="nav-cta">📍 Visit Us</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mob-nav" id="mobNav">
+  <a href="./index.html">Home</a>
+  <a href="./index.html#about">About</a>
+  <a href="./index.html#contact">Contact</a>
+</div>
+
+<!-- ═══ PAGE HERO ═══ -->
+<div class="page-hero" style="margin-top:70px;">
+  <div class="sec-tag" style="color:var(--glt);">Full Range</div>
+  <h1>Everything from <em>Kerala</em><br>in One Shop</h1>
+  <p>Browse our complete catalog of authentic Kerala groceries, spices, and household essentials.</p>
+</div>
+
+<!-- ═══ PRODUCTS ═══ -->
+<section class="section" style="padding-top:3rem;">
+  <div class="sec-wide">
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="si">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search products…" autocomplete="off" maxlength="80"/>
+      </div>
+      <span style="font-size:.88rem;color:var(--txl);white-space:nowrap;">
+        <strong id="countNum">0</strong> products
+      </span>
+      <a href="https://wa.me/393284418479" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm">💬 Order via WhatsApp</a>
+    </div>
+    <div class="filter-bar" id="filterBar"></div>
+    <div class="prods-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="ft-logo">🌿 Kerala Stores Roma</div>
+  <div class="ft-links">
+    <a href="./index.html">Home</a>
+    <a href="./products.html">Products</a>
+    <a href="./index.html#contact">Contact</a>
+  </div>
+  <p>&copy; 2026 Kerala Stores Roma. All rights reserved.</p>
+</footer>
+
+<!-- ═══ WHATSAPP ═══ -->
+<div class="wa-fab" id="waFab">
+  <div class="wa-bubble" id="waBubble">
+    <div class="wa-head">
+      <div class="wa-av">🛒</div>
+      <div><div class="wa-nm">Kerala Stores Roma</div><div class="wa-st">● Usually replies quickly</div></div>
+    </div>
+    <div class="wa-body">
+      <p>👋 Looking for something? We can help!</p>
+      <div class="wa-presets">
+        <button class="wa-pre" data-msg="Hi! I have a product inquiry.">📦 Product inquiry</button>
+        <button class="wa-pre" data-msg="Hi! I'd like to place an order.">🛍️ Place an order</button>
+      </div>
+      <div class="wa-row">
+        <input type="text" id="waInput" placeholder="Type a message…" maxlength="300"/>
+        <button id="waSend">➤</button>
+      </div>
+    </div>
+  </div>
+  <button class="wa-fab-btn" id="waToggle" aria-label="WhatsApp">
+    <div class="wa-pulse"></div>💬
+  </button>
+</div>
+
+<script src="./js/db.js"></script>
+<script>
+(function(){
+  'use strict';
+  const WA = '393284418479';
+
+  /* Navbar */
+  const nav = document.getElementById('navbar');
+  const ham = document.getElementById('hamburger');
+  const mob = document.getElementById('mobNav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), {passive:true});
+  ham.addEventListener('click', () => mob.classList.toggle('open'));
+  document.addEventListener('click', e => {
+    if (!ham.contains(e.target) && !mob.contains(e.target)) mob.classList.remove('open');
+  });
+
+  /* WhatsApp */
+  const waFab = document.getElementById('waFab');
+  const waBubble = document.getElementById('waBubble');
+  const waInput = document.getElementById('waInput');
+  document.getElementById('waToggle').addEventListener('click', () => waBubble.classList.toggle('open'));
+  document.addEventListener('click', e => { if (!waFab.contains(e.target)) waBubble.classList.remove('open'); });
+  function openWA(m) { window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank','noopener,noreferrer'); }
+  document.querySelectorAll('.wa-pre').forEach(b => b.addEventListener('click', () => openWA(b.dataset.msg)));
+  document.getElementById('waSend').addEventListener('click', () => { const m=waInput.value.trim(); if(m){openWA(m);waInput.value='';} });
+  waInput.addEventListener('keydown', e => { if(e.key==='Enter'){const m=waInput.value.trim();if(m){openWA(m);waInput.value='';}} });
+
+  /* ── State ── */
+  let activeFilter = 'All';
+  let searchQ = '';
+
+  function buildFilters() {
+    const bar = document.getElementById('filterBar');
+    const active = DB.products.active();
+    const usedCats = DB.categories.all().filter(c => active.some(p => p.category === c));
+    const cats = ['All', ...usedCats];
+    bar.innerHTML = cats.map(c =>
+      '<button class="fbtn'+(c===activeFilter?' active':'')+'" data-cat="'+c+'">'+c+'</button>'
+    ).join('');
+    bar.querySelectorAll('.fbtn').forEach(b => b.addEventListener('click', () => {
+      activeFilter = b.dataset.cat;
+      bar.querySelectorAll('.fbtn').forEach(x => x.classList.toggle('active', x.dataset.cat === activeFilter));
+      render();
+    }));
+  }
+
+  function render() {
+    const grid = document.getElementById('productsGrid');
+    const count = document.getElementById('countNum');
+    let prods = DB.products.active();
+    if (activeFilter !== 'All') prods = prods.filter(p => p.category === activeFilter);
+    if (searchQ) {
+      const q = searchQ.toLowerCase();
+      prods = prods.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q)
+      );
+    }
+    count.textContent = prods.length;
+    if (!prods.length) {
+      grid.innerHTML = '<div class="empty-state"><div class="ei">🔍</div><h3>No products found</h3><p>Try a different search or category.</p></div>';
+      return;
+    }
+    grid.innerHTML = prods.map((p,i) => {
+      const img = p.image
+        ? '<img src="'+p.image+'" alt="'+p.name+'" loading="lazy"/>'
+        : '<span>'+( p.emoji||'📦')+'</span>';
+      return '<div class="pcard" style="animation:fadeUp .4s '+(i*.05)+'s ease both">'
+        +'<div class="pcard-img">'+(p.badge?'<div class="pcard-badge">'+p.badge+'</div>':'')+img+'</div>'
+        +'<div class="pcard-body">'
+        +'<div class="pcard-cat">'+p.category+'</div>'
+        +'<div class="pcard-name">'+p.name+'</div>'
+        +'<div class="pcard-desc">'+p.description+'</div>'
+        +(+p.price>0?'<div class="pcard-price">€'+p.price+'<small>'+(p.unit||'')+'</small></div>':'')
+        +'<div style="margin-top:1rem">'
+        +'<a href="https://wa.me/'+WA+'?text='+encodeURIComponent("Hi! I'm interested in "+p.name+'. Is it available?')+'" '
+        +'target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm">💬 Ask on WhatsApp</a>'
+        +'</div></div></div>';
+    }).join('');
+  }
+
+  document.getElementById('searchInput').addEventListener('input', e => { searchQ = e.target.value.trim(); render(); });
+
+  buildFilters();
+  render();
+})();
+</script>
+</body>
+</html>

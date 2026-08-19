@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Kerala Stores Roma – Authentic Kerala grocery shop in Rome near Piazza Vittorio. Spices, rice, coconut products, snacks and more."/>
+  <meta name="theme-color" content="#1a3a2a"/>
+  <title>Kerala Stores Roma | Kerala Grocery in Rome</title>
+  <link rel="stylesheet" href="./style.css"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>"/>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="navbar" id="navbar">
+  <a class="nav-logo" href="./index.html">
+    <div class="nl-icon">🌿</div>
+    <div class="nl-text">Kerala Stores Roma<small>Piazza Vittorio · Rome</small></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#offers">Offers</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#hours">Hours</a></li>
+    <li><a href="./products.html">Shop</a></li>
+    <li><a href="#contact" class="nav-cta">📍 Visit Us</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mob-nav" id="mobNav">
+  <a href="#about">About</a>
+  <a href="#offers">Offers</a>
+  <a href="#products">Products</a>
+  <a href="#hours">Opening Hours</a>
+  <a href="./products.html">🛒 Full Shop</a>
+  <a href="#contact">📍 Contact</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌿 Authentic Kerala Grocery · Rome, Italy</div>
+    <h1>The <em>Taste of Kerala,</em><br>Right in Rome</h1>
+    <p class="hero-sub">Premium spices, fresh coconut products, aromatic rice, beloved snacks — everything your Kerala kitchen needs, steps from Piazza Vittorio.</p>
+    <div class="hero-actions">
+      <a href="./products.html" class="btn btn-primary">🛒 Browse Products</a>
+      <a href="https://wa.me/393284418479" target="_blank" rel="noopener noreferrer" class="btn btn-wa">💬 WhatsApp Us</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ═══ OFFERS CAROUSEL ═══ -->
+<section class="offers-section" id="offers">
+  <div class="sec-inner">
+    <div class="sec-tag">This Week</div>
+    <h2 class="sec-title">Latest <em>Offers &amp; Arrivals</em></h2>
+    <p class="sec-sub">Fresh deals and new stock — updated regularly by the store team.</p>
+    <div id="carouselRoot"></div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="about-section" id="about">
+  <div class="about-grid">
+    <div class="ac">
+      <div style="font-size:3.5rem;margin-bottom:.8rem;">🌴</div>
+      <div class="ac-num">2018</div>
+      <div class="ac-lbl">Serving the Malayali community in Rome since 2018</div>
+      <hr class="ac-hr"/>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--glt);">500+</div>
+      <div class="ac-lbl">Happy families served every month</div>
+      <div class="ac-float">⭐⭐⭐⭐⭐<small>Community Trusted</small></div>
+    </div>
+    <div class="about-text">
+      <div class="sec-tag">Our Story</div>
+      <h2 class="sec-title">Where <em>Kerala Meets</em><br>the Eternal City</h2>
+      <p>Kerala Stores Roma is a warm, trusted grocery shop nestled near the vibrant Piazza Vittorio — the go-to destination for the Malayali community seeking authentic ingredients that make the kitchen feel like home.</p>
+      <p>From freshly sourced Jeerakasala rice and stone-ground spice blends to cold-pressed coconut oil and traditional snacks — every product is chosen with care for the real flavours of Kerala.</p>
+      <p>We understand that food is memory, and we exist to keep those precious memories alive, one grocery bag at a time.</p>
+      <div class="feats">
+        <div class="feat"><div class="feat-icon">🌾</div><div class="feat-text">Kerala Rice</div></div>
+        <div class="feat"><div class="feat-icon">🌶️</div><div class="feat-text">Authentic Spices</div></div>
+        <div class="feat"><div class="feat-icon">🥥</div><div class="feat-text">Coconut Products</div></div>
+        <div class="feat"><div class="feat-icon">📦</div><div class="feat-text">Imported Goods</div></div>
+        <div class="feat"><div class="feat-icon">🤝</div><div class="feat-text">Community First</div></div>
+        <div class="feat"><div class="feat-icon">⚡</div><div class="feat-text">Open Every Day</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEATURED PRODUCTS ═══ -->
+<section class="section" id="products" style="background:var(--cr);">
+  <div class="sec-wide">
+    <div class="sec-tag">What We Carry</div>
+    <h2 class="sec-title">Popular <em>Products</em></h2>
+    <p class="sec-sub">A curated selection from our shelves — browse the full range in our shop.</p>
+    <div class="prods-grid" id="featGrid"></div>
+    <div style="text-align:center;margin-top:2.8rem;">
+      <a href="./products.html" class="btn btn-green">View All Products →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOURS & CONTACT ═══ -->
+<section class="info-section" id="hours">
+  <div style="text-align:center;margin-bottom:3rem;">
+    <div class="sec-tag" style="color:var(--glt);">Find Us</div>
+    <h2 class="sec-title" style="color:var(--wh);">Opening Hours <em>&amp;</em> Contact</h2>
+  </div>
+  <div class="info-grid">
+    <div class="info-block">
+      <h3>🕘 Opening Hours</h3>
+      <ul class="hours-list">
+        <li><span>Monday – Sunday</span><span class="hl-t">9:30 AM – 8:30 PM</span></li>
+      </ul>
+      <p class="hours-note">Special timings may apply on public holidays — please call ahead.</p>
+      <div style="margin-top:2rem;">
+        <a href="https://maps.google.com/?q=Via+Emanuele+Filiberto+33+Roma" target="_blank" rel="noopener noreferrer" class="btn btn-primary">🗺️ Get Directions</a>
+      </div>
+    </div>
+    <div class="info-block" id="contact">
+      <h3>📞 Get in Touch</h3>
+      <ul class="clist">
+        <li><div class="cico">📍</div><div class="ctxt"><strong>Address</strong>Via Emanuele Filiberto, 33<br>Piazza Vittorio, 00185 Roma RM, Italy</div></li>
+        <li><div class="cico">📞</div><div class="ctxt"><strong>Phone</strong><a href="tel:+393284418479">+39 328 441 8479</a><br><a href="tel:+393208071206">+39 320 807 1206</a></div></li>
+        <li><div class="cico">✉️</div><div class="ctxt"><strong>Email</strong><a href="mailto:keralastoresroma@gmail.com">keralastoresroma@gmail.com</a></div></li>
+        <li><div class="cico">💬</div><div class="ctxt"><strong>WhatsApp</strong><a href="https://wa.me/393284418479" target="_blank" rel="noopener noreferrer">+39 328 441 8479</a></div></li>
+        <li><div class="cico">📸</div><div class="ctxt"><strong>Instagram</strong><a href="https://instagram.com/keralastoresroma" target="_blank" rel="noopener noreferrer">@keralastoresroma</a></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="ft-logo">🌿 Kerala Stores Roma</div>
+  <div class="ft-links">
+    <a href="./index.html">Home</a>
+    <a href="./products.html">Products</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="./admin/login.html">Admin</a>
+  </div>
+  <p>&copy; 2026 Kerala Stores Roma. Designed with ❤️ for the Malayali community in Rome.</p>
+  <p style="margin-top:.3rem;">Via Emanuele Filiberto 33, Piazza Vittorio, 00185 Roma RM</p>
+</footer>
+
+<!-- ═══ WHATSAPP WIDGET ═══ -->
+<div class="wa-fab" id="waFab">
+  <div class="wa-bubble" id="waBubble">
+    <div class="wa-head">
+      <div class="wa-av">🛒</div>
+      <div><div class="wa-nm">Kerala Stores Roma</div><div class="wa-st">● Usually replies quickly</div></div>
+    </div>
+    <div class="wa-body">
+      <p>👋 Hi! How can we help you today?</p>
+      <div class="wa-presets">
+        <button class="wa-pre" data-msg="Hi! I'd like to check your current stock and availability.">📦 Check stock &amp; availability</button>
+        <button class="wa-pre" data-msg="Hi! What are your opening hours today?">🕘 Opening hours today?</button>
+        <button class="wa-pre" data-msg="Hi! Do you have Kerala Matta Rice or Jeerakasala rice?">🌾 Kerala rice availability</button>
+        <button class="wa-pre" data-msg="Hi! I'd like to place a bulk order. Can you help?">🛍️ Place a bulk order</button>
+      </div>
+      <div class="wa-row">
+        <input type="text" id="waInput" placeholder="Type a message…" maxlength="300" autocomplete="off"/>
+        <button id="waSend" aria-label="Send">➤</button>
+      </div>
+    </div>
+  </div>
+  <button class="wa-fab-btn" id="waToggle" aria-label="Chat on WhatsApp">
+    <div class="wa-pulse"></div>💬
+  </button>
+</div>
+
+<script src="./js/db.js"></script>
+<script>
+(function(){
+  'use strict';
+  const WA = '393284418479';
+
+  /* Navbar */
+  const nav = document.getElementById('navbar');
+  const ham = document.getElementById('hamburger');
+  const mob = document.getElementById('mobNav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), {passive:true});
+  ham.addEventListener('click', () => mob.classList.toggle('open'));
+  document.addEventListener('click', e => {
+    if (!ham.contains(e.target) && !mob.contains(e.target)) mob.classList.remove('open');
+  });
+  mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mob.classList.remove('open')));
+
+  /* WhatsApp */
+  const waFab    = document.getElementById('waFab');
+  const waBubble = document.getElementById('waBubble');
+  const waInput  = document.getElementById('waInput');
+  document.getElementById('waToggle').addEventListener('click', () => waBubble.classList.toggle('open'));
+  document.addEventListener('click', e => { if (!waFab.contains(e.target)) waBubble.classList.remove('open'); });
+  function openWA(msg) { window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer'); }
+  document.querySelectorAll('.wa-pre').forEach(b => b.addEventListener('click', () => openWA(b.dataset.msg)));
+  document.getElementById('waSend').addEventListener('click', () => {
+    const m = waInput.value.trim(); if (m) { openWA(m); waInput.value = ''; }
+  });
+  waInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const m = waInput.value.trim(); if (m) { openWA(m); waInput.value = ''; } }
+  });
+
+  /* ── Offers Carousel ── */
+  function buildCarousel() {
+    const root = document.getElementById('carouselRoot');
+    const offers = DB.offers.all();
+    if (!offers.length) {
+      root.innerHTML = '<div class="car-empty"><div class="ei">🏷️</div><p>No offers right now — check back soon!</p></div>';
+      return;
+    }
+    const slidesHTML = offers.map((o, i) => {
+      const imgPart = o.image
+        ? '<img src="'+o.image+'" alt="'+o.title+'" loading="lazy"/>'
+        : '<div class="car-no-img">🌿</div>';
+      return '<div class="car-slide" role="group" aria-label="Slide '+(i+1)+'">'
+        + imgPart
+        + '<div class="car-grad"></div>'
+        + '<div class="car-content"><div>'
+        + '<h3>'+o.title+'</h3>'
+        + '<p>'+o.description+'</p>'
+        + '<a href="./products.html" class="btn btn-primary btn-sm">Shop Now</a>'
+        + '</div></div></div>';
+    }).join('');
+
+    const dotsHTML = offers.length > 1
+      ? offers.map((_,i) => '<button class="car-dot'+(i===0?' active':'')+'" data-i="'+i+'" aria-label="Slide '+(i+1)+'"></button>').join('')
+      : '';
+
+    root.innerHTML =
+      '<div class="car-wrap">'
+      + '<div class="car-track" id="cTrack">'+slidesHTML+'</div>'
+      + (offers.length > 1 ?
+          '<button class="car-prev" id="cPrev" aria-label="Previous">&#8249;</button>'
+          +'<button class="car-next" id="cNext" aria-label="Next">&#8250;</button>'
+          +'<div class="car-dots" id="cDots">'+dotsHTML+'</div>'
+         : '')
+      + '</div>';
+
+    if (offers.length < 2) return;
+
+    let cur = 0;
+    const track = document.getElementById('cTrack');
+    const dots  = root.querySelectorAll('.car-dot');
+
+    function go(n) {
+      cur = ((n % offers.length) + offers.length) % offers.length;
+      track.style.transform = 'translateX(-'+cur*100+'%)';
+      dots.forEach((d,i) => d.classList.toggle('active', i === cur));
+    }
+
+    document.getElementById('cPrev').addEventListener('click', () => go(cur - 1));
+    document.getElementById('cNext').addEventListener('click', () => go(cur + 1));
+    dots.forEach(d => d.addEventListener('click', () => go(+d.dataset.i)));
+
+    let auto = setInterval(() => go(cur + 1), 5000);
+    root.querySelector('.car-wrap').addEventListener('mouseenter', () => clearInterval(auto));
+    root.querySelector('.car-wrap').addEventListener('mouseleave', () => { auto = setInterval(() => go(cur+1), 5000); });
+  }
+
+  /* ── Featured Products ── */
+  function buildFeatured() {
+    const grid = document.getElementById('featGrid');
+    const prods = DB.products.active().slice(0, 6);
+    if (!prods.length) {
+      grid.innerHTML = '<div class="empty-state"><div class="ei">📦</div><h3>Products coming soon</h3></div>';
+      return;
+    }
+    grid.innerHTML = prods.map(p => {
+      const img = p.image
+        ? '<img src="'+p.image+'" alt="'+p.name+'" loading="lazy"/>'
+        : '<span>'+( p.emoji||'📦')+'</span>';
+      return '<div class="pcard">'
+        +'<div class="pcard-img">'+(p.badge?'<div class="pcard-badge">'+p.badge+'</div>':'')+img+'</div>'
+        +'<div class="pcard-body">'
+        +'<div class="pcard-cat">'+p.category+'</div>'
+        +'<div class="pcard-name">'+p.name+'</div>'
+        +'<div class="pcard-desc">'+p.description+'</div>'
+        +(+p.price>0?'<div class="pcard-price">€'+p.price+'<small>'+(p.unit||'')+'</small></div>':'')
+        +'</div></div>';
+    }).join('');
+  }
+
+  /* ── Scroll reveal ── */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  function revealAll() {
+    document.querySelectorAll('.pcard, .feat').forEach((el,i) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(22px)';
+      el.style.transition = 'opacity .5s '+(i*.06)+'s ease, transform .5s '+(i*.06)+'s ease';
+      io.observe(el);
+    });
+  }
+
+  buildCarousel();
+  buildFeatured();
+  revealAll();
+})();
+</script>
+</body>
+</html>

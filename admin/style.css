@@ -1,0 +1,4 @@
+/* admin/style.css
+   All admin pages use: <link rel="stylesheet" href="./style.css" />
+   This file simply re-exports the root stylesheet. */
+@import url('../style.css');
