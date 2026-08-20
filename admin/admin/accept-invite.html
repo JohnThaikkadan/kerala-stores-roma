@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Set Your Password | Kerala Stores Roma</title>
+  <link rel="stylesheet" href="./style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="login-page">
+
+<div class="login-card">
+  <div class="login-logo">
+    <div class="ll-icon">🔑</div>
+    <h2>Welcome to the Team</h2>
+    <p class="lsub">Set your password to activate your admin account</p>
+  </div>
+
+  <div class="form-err" id="formErr"></div>
+  <div class="lockout-box" id="infoBox" style="background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8;"></div>
+
+  <form id="setPassForm" autocomplete="off" novalidate style="display:none;">
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" disabled/>
+    </div>
+    <div class="form-group">
+      <label for="newPass">New Password *</label>
+      <div class="pass-row">
+        <input type="password" id="newPass" placeholder="At least 8 characters"
+               autocomplete="new-password" minlength="8" required/>
+        <button type="button" class="toggle-vis" id="toggleVis1">👁️</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="confirmPass">Confirm Password *</label>
+      <div class="pass-row">
+        <input type="password" id="confirmPass" placeholder="Re-enter password"
+               autocomplete="new-password" minlength="8" required/>
+        <button type="button" class="toggle-vis" id="toggleVis2">👁️</button>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-green" id="submitBtn"
+            style="width:100%;justify-content:center;margin-top:.4rem;">
+      ✓ Set Password &amp; Continue
+    </button>
+  </form>
+
+  <a href="../index.html" class="login-back">← Back to Website</a>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ═══════════════════════════════════════════════════════
+     ⚠️  CONFIGURE THESE TWO VALUES
+     Same ones used in js/db.js
+     ═══════════════════════════════════════════════════════ */
+  const SUPABASE_URL = 'https://oiwpklneessnqblaajno.supabase.co';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9pd3BrbG5lZXNzbnFibGFham5vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcxNjY2MDUsImV4cCI6MjEwMjc0MjYwNX0.OTu0LGfxv82MrG2VmI27PyxkJjICuhRBWyY4EebUHio';
+
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const formErr  = document.getElementById('formErr');
+  const infoBox  = document.getElementById('infoBox');
+  const form     = document.getElementById('setPassForm');
+  const emailInp = document.getElementById('email');
+
+  function showError(msg) {
+    formErr.textContent = msg;
+    formErr.classList.add('show');
+  }
+  function showInfo(msg) {
+    infoBox.textContent = msg;
+    infoBox.classList.add('show');
+  }
+
+  /* ── Supabase automatically parses the #access_token in the
+     URL when the page loads and fires this event once the
+     invited user's temporary session is ready. ── */
+  supabase.auth.onAuthStateChange(async (event, session) => {
+    if (event === 'PASSWORD_RECOVERY' || event === 'SIGNED_IN') {
+      if (session && session.user) {
+        emailInp.value = session.user.email || '';
+        form.style.display = 'block';
+        infoBox.classList.remove('show');
+      }
+    }
+  });
+
+  /* Fallback: check on load in case the event already fired */
+  (async () => {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session && session.user) {
+      emailInp.value = session.user.email || '';
+      form.style.display = 'block';
+    } else {
+      showInfo('⏳ Verifying your invite link… if this message doesn\'t change within a few seconds, the link may have expired. Ask your manager to resend the invite.');
+    }
+  })();
+
+  /* Password visibility toggles */
+  document.getElementById('toggleVis1').addEventListener('click', function(){
+    const inp = document.getElementById('newPass');
+    const show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    this.textContent = show ? '🙈' : '👁️';
+  });
+  document.getElementById('toggleVis2').addEventListener('click', function(){
+    const inp = document.getElementById('confirmPass');
+    const show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    this.textContent = show ? '🙈' : '👁️';
+  });
+
+  /* Submit new password */
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    formErr.classList.remove('show');
+
+    const p1 = document.getElementById('newPass').value;
+    const p2 = document.getElementById('confirmPass').value;
+
+    if (p1.length < 8) { showError('Password must be at least 8 characters.'); return; }
+    if (p1 !== p2)      { showError('Passwords do not match.'); return; }
+
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = '⏳ Saving…';
+
+    const { error } = await supabase.auth.updateUser({ password: p1 });
+
+    if (error) {
+      showError('Could not set password: ' + error.message);
+      submitBtn.disabled = false;
+      submitBtn.textContent = '✓ Set Password & Continue';
+      return;
+    }
+
+    submitBtn.textContent = '✓ Success! Redirecting…';
+    setTimeout(() => { window.location.replace('dashboard.html'); }, 1200);
+  });
+})();
+</script>
+</body>
+</html>
